@@ -47,8 +47,8 @@ export async function askAI(question: string, story: Story): Promise<string> {
   const trimmedQuestion = question.trim()
   if (!trimmedQuestion) throw new Error('请输入有效问题')
 
-  // 调用后端接口（使用Vite代理）
-  const url = '/api/chat'
+  // 调用后端接口
+  const url = import.meta.env.VITE_API_URL || '/api/chat'
 
   const payload = {
     question: trimmedQuestion,
